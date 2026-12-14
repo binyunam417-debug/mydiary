@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>일기 수정하기</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    div { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input, textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { padding: 10px 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <a href="/diaries">← 목록으로</a>
+  <h1>🛠️ 일기 수정하기</h1>
+  <form action="/diaries/<%= diary._id %>?_method=PUT" method="POST">
+    <div>
+      <label>날짜</label>
+      <input type="date" name="date" value="<%= diary.date %>" required>
+    </div>
+    <div>
+      <label>제목</label>
+      <input type="text" name="title" value="<%= diary.title %>" required>
+    </div>
+    <div>
+      <label>내용</label>
+      <textarea name="content" rows="6" required><%= diary.content %></textarea>
+    </div>
+    <button type="submit">수정 완료</button>
+  </form>
+</body>
+</html>
