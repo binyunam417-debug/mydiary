@@ -17,6 +17,11 @@ app.get('/', (req, res) => {
   res.redirect('/diaries');
 });
 
+app.use(async (req, res, next) => {
+  await connectDB();
+  next();
+});
+
 app.use('/diaries', require('./routes/diaryRoutes'));
 
 if (process.env.NODE_ENV !== 'production') {
